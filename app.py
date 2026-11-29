@@ -49,6 +49,8 @@ logger.propagate = False
 
 mlflow.set_tracking_uri(TRACKING_URI)
 
+#usage of FastAPI ..
+
 app = FastAPI(
     title="MP168 Milk Collection API",
     description="Predicts a village centre's daily milk collection (litres/day).",
@@ -94,6 +96,7 @@ class PredictRequest(BaseModel):
 class PredictResponse(BaseModel):
     prediction: float = Field(..., description="Predicted litres_per_day.")
 
+#endpoint 
 
 @app.get("/health")
 def health() -> dict:
@@ -126,8 +129,7 @@ def predict(payload: PredictRequest) -> PredictResponse:
     )
 
     return PredictResponse(prediction=prediction)
-
-
+    
 if __name__ == "__main__":
     import uvicorn
 
